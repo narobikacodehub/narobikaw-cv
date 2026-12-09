@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Narobikw Wendim Aderu — Portfolio & CV</title>
+  <style>
+    :root {
+      --bg: #e4dff1;
+      --surface: rgba(162, 153, 192, 0.72);
+      --purple: #704896;
+      --purple-light: #442069;
+      --indigo: #6366f1;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --border: rgba(168, 85, 247, 0.28);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at 15% 15%, #1e103c 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(8, 5, 16, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1020px; margin: 0 auto; padding: 1rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo { font-weight: 800; font-size: 1.15rem; color: var(--purple-light); text-decoration: none; letter-spacing: 0.06em; }
+    .nav ul { display: flex; gap: 1.5rem; list-style: none; }
+    .nav a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: 0.2s; }
+    .nav a:hover { color: var(--purple-light); }
+    .container { max-width: 1020px; margin: 0 auto; padding: 3.5rem 1.5rem; }
+    .hero { text-align: center; padding-top: 4rem; padding-bottom: 4rem; border-bottom: 1px solid var(--border); }
+    .monogram {
+      width: 96px; height: 96px; margin: 0 auto 1.25rem; border-radius: 24px;
+      background: linear-gradient(135deg, var(--purple), var(--indigo));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; font-weight: 800; color: #fff;
+      box-shadow: 0 12px 35px rgba(168, 85, 247, 0.45);
+    }
+    .location {
+      display: inline-block; padding: 0.3rem 0.9rem; border-radius: 999px;
+      background: rgba(168, 85, 247, 0.15); border: 1px solid var(--border);
+      color: var(--purple-light); font-size: 0.82rem; font-weight: 600; margin-bottom: 0.9rem;
+    }
+    h1 { font-size: clamp(2.1rem, 5vw, 3.5rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+    .subtitle { font-size: 1.25rem; color: var(--purple-light); font-weight: 600; margin-bottom: 1.1rem; }
+    .objective { max-width: 680px; margin: 0 auto 2rem; color: var(--muted); font-size: 1rem; }
+    .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.85rem; }
+    .btn {
+      padding: 0.75rem 1.35rem; border-radius: 10px; font-weight: 600; font-size: 0.9rem;
+      cursor: pointer; text-decoration: none; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); transition: 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); border-color: var(--purple); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--purple), var(--indigo));
+      border: none; color: #fff; box-shadow: 0 6px 22px rgba(168, 85, 247, 0.4);
+    }
+    section { border-bottom: 1px solid var(--border); }
+    h2 { font-size: 1.6rem; margin-bottom: 1.5rem; }
+    h2 span { color: var(--purple); }
+    .tabs { display: flex; gap: 0.6rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 0.5rem 1.1rem; border-radius: 8px; border: 1px solid var(--border);
+      background: transparent; color: var(--muted); font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active, .tab-btn:hover { background: rgba(168, 85, 247, 0.2); color: var(--purple-light); border-color: var(--purple); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 1.5rem; backdrop-filter: blur(8px); transition: 0.2s;
+    }
+    .card:hover { border-color: var(--purple); transform: translateY(-3px); }
+    .meta { font-size: 0.8rem; color: var(--purple-light); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .card h3 { font-size: 1.12rem; margin-bottom: 0.5rem; }
+    .card p, .card li { color: var(--muted); font-size: 0.93rem; }
+    .card ul { padding-left: 1.15rem; margin-top: 0.4rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+    .pill {
+      background: rgba(168, 85, 247, 0.14); border: 1px solid var(--border);
+      color: var(--purple-light); padding: 0.32rem 0.75rem; border-radius: 8px; font-size: 0.82rem;
+    }
+    .lang-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.55rem 0; border-bottom: 1px solid rgba(168, 85, 247, 0.15);
+      font-size: 0.92rem;
+    }
+    .lang-row:last-child { border-bottom: none; }
+    .lang-level { color: var(--purple-light); font-weight: 600; font-size: 0.82rem; }
+    a.link { color: var(--purple-light); font-weight: 600; text-decoration: none; }
+    a.link:hover { text-decoration: underline; }
+    footer { text-align: center; padding: 2.2rem 1rem; color: var(--muted); font-size: 0.85rem; }
+    @media (max-width: 700px) { .nav ul { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="#" class="logo">NAROBIKW</a>
+      <ul>
+        <li><a href="#experience">Background</a></li>
+        <li><a href="#projects">Project</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container hero">
+    <div class="monogram">NW</div>
+    <div class="location">Sheger City, Ethiopia • Grade 9 Student</div>
+    <h1>Narobikw Wendim Aderu</h1>
+    <div class="subtitle" id="dynamicRole">Aspiring Commercial Pilot &amp; Web Developer</div>
+    <p class="objective">
+      Driven and disciplined Grade 9 high school student at <strong>Joint Vision Success Academy</strong> (Class of 2030) aspiring to become a Commercial Pilot. Combines certified Abacus mental arithmetic speed, active school leadership, and web development skills with situational awareness and integrity.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://github.com" target="_blank" rel="noopener">GitHub Profile</a>
+      <button class="btn" id="copyEmail">Copy Email</button>
+    </div>
+  </main>
+
+  <section id="experience" class="container">
+    <h2>Education &amp; <span>Leadership</span></h2>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="filterCards('all', this)">All</button>
+      <button class="tab-btn" onclick="filterCards('edu', this)">Education &amp; Training</button>
+      <button class="tab-btn" onclick="filterCards('lead', this)">Leadership &amp; Clubs</button>
+    </div>
+    <div class="grid">
+      <div class="card filter-item" data-cat="edu">
+        <div class="meta">Expected Graduation: 2030</div>
+        <h3>High School Student (Grade 9)</h3>
+        <p><strong>Joint Vision Success Academy</strong>, Sheger City. Core Focus: Mathematics, Physics, General Science, Information Technology, and English.</p>
+      </div>
+      <div class="card filter-item" data-cat="edu">
+        <div class="meta">Specialized Training</div>
+        <h3>Abacus Mental Arithmetic</h3>
+        <p>Developed rapid mental calculation, sustained concentration, and analytical accuracy under time pressure.</p>
+      </div>
+      <div class="card filter-item" data-cat="edu">
+        <div class="meta">Self-Directed Study</div>
+        <h3>Independent Computer Programming</h3>
+        <p>Self-directed study in HTML5, CSS3, JavaScript fundamentals, VS Code, Cursor, and GitHub version control.</p>
+      </div>
+      <div class="card filter-item" data-cat="lead">
+        <div class="meta">2025 – Present • Joint Vision Success Academy</div>
+        <h3>Broadcaster — School Mini Media Club</h3>
+        <ul>
+          <li>Delivered clear school announcements and event coverage, building public speaking and radio-style communication skills.</li>
+          <li>Collaborated with the student media team to script, organize, and broadcast timely updates.</li>
+        </ul>
+      </div>
+      <div class="card filter-item" data-cat="lead">
+        <div class="meta">2025 – Present • Joint Vision Success Academy</div>
+        <h3>Peer Advocate — School Anti-Corruption Club</h3>
+        <ul>
+          <li>Championed honesty, accountability, and ethical behavior among classmates through school-wide awareness campaigns.</li>
+          <li>Contributed to structured club discussions, peer mentoring, and integrity initiatives.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="container">
+    <h2>Featured <span>Project</span></h2>
+    <div class="grid">
+      <div class="card">
+        <div class="meta">2026 • HTML5 &amp; CSS3</div>
+        <h3>Gender Equality Web Project (gender-equality)</h3>
+        <p style="margin-bottom:0.9rem;">Created and published an educational web project advocating equal rights, responsibilities, opportunities, and freedoms for all individuals.</p>
+        <a class="link" href="https://github.com" target="_blank" rel="noopener">View Repository on GitHub &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="container">
+    <h2>Skills, <span>Languages &amp; Interests</span></h2>
+    <div class="grid">
+      <div class="card">
+        <div class="meta">Analytical &amp; Developer Tools</div>
+        <h3>Math &amp; Coding</h3>
+        <div class="pills">
+          <span class="pill">Abacus Mental Arithmetic</span>
+          <span class="pill">Rapid Calculation</span>
+          <span class="pill">HTML5 &amp; CSS3</span>
